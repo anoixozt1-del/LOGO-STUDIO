@@ -1051,7 +1051,7 @@ fun DrawScope.render(layers: List<Layer>, bg: Color, tm: TextMeasurer, bgs: Int 
                             val off = if (l.depth > 0f) step * (s * .006f) else s * .035f
                             val depthOffset = Offset(kotlin.math.cos(rad).toFloat() * off, kotlin.math.sin(rad).toFloat() * off)
                             val shade = tm.measure(AnnotatedString(displayText), textStyle.copy(
-                                color = (if (l.depth > 0f) l.depthColor else Color.Black).copy(alpha = if (l.depth > 0f) .92f else .42f), brush = null,
+                                color = (if (l.depth > 0f) l.depthColor else Color.Black).copy(alpha = if (l.depth > 0f) .92f else .42f), 
                                 drawStyle = androidx.compose.ui.graphics.drawscope.Fill
                             ), softWrap = l.multiline, maxLines = if (l.multiline) 5 else 1)
                             drawText(shade, topLeft = top + depthOffset)
@@ -1059,12 +1059,12 @@ fun DrawScope.render(layers: List<Layer>, bg: Color, tm: TextMeasurer, bgs: Int 
                     }
                     if (l.strokeColor != null && l.strokeWidth > 0f) {
                         if (l.outlineStyle == 1) {
-                            val glow = tm.measure(AnnotatedString(displayText), textStyle.copy(color = l.strokeColor.copy(alpha = .30f), brush = null, drawStyle = Stroke(width = l.strokeWidth * size.width / 1024f * 2.8f)), softWrap = l.multiline, maxLines = if (l.multiline) 5 else 1)
+                            val glow = tm.measure(AnnotatedString(displayText), textStyle.copy(color = l.strokeColor.copy(alpha = .30f), drawStyle = Stroke(width = l.strokeWidth * size.width / 1024f * 2.8f)), softWrap = l.multiline, maxLines = if (l.multiline) 5 else 1)
                             drawText(glow, topLeft = top)
                         }
                         val outline = tm.measure(
                             AnnotatedString(displayText),
-                            textStyle.copy(color = l.strokeColor, brush = null,
+                            textStyle.copy(color = l.strokeColor, 
                                 drawStyle = Stroke(width = l.strokeWidth * size.width / 1024f)),
                             softWrap = l.multiline || l.vertical, maxLines = if (l.multiline || l.vertical) 20 else 1
                         )
@@ -1297,7 +1297,7 @@ private fun EditorGlyph(name: String, tint: Color, modifier: Modifier = Modifier
     Canvas(modifier) {
         val w = size.width; val h = size.height
         val st = Stroke(width = (w * .105f).coerceAtLeast(1.5f), cap = StrokeCap.Round, join = StrokeJoin.Round)
-        fun line(x1: Float, y1: Float, x2: Float, y2: Float) = drawLine(tint, Offset(w*x1,h*y1), Offset(w*x2,h*y2), style = st)
+        fun line(x1: Float, y1: Float, x2: Float, y2: Float) = drawLine(tint, Offset(w*x1,h*y1), Offset(w*x2,h*y2), strokeWidth = st.width, cap = st.cap)
         when (name) {
             "undo" -> { line(.34f,.25f,.12f,.48f); line(.12f,.48f,.34f,.70f); drawArc(tint, 205f, 245f, false, Offset(w*.12f,h*.18f), Size(w*.76f,h*.68f), style=st) }
             "redo" -> { line(.66f,.25f,.88f,.48f); line(.88f,.48f,.66f,.70f); drawArc(tint, -65f, 245f, false, Offset(w*.12f,h*.18f), Size(w*.76f,h*.68f), style=st) }
